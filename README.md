@@ -18,29 +18,13 @@ This guide and the code are optimized for Rasperry Pi OS (Bookworm).
 
 `pip install -r requirements.txt`
 
-### DHT11 Barometer
-
-To install and configure the DHT11 barometer, some extra configuration is necessary.
-
-First, edit the firmware configuration:
-
-`sudo nano /boot/firmware/config.txt`
-
-At the very end, amend the following line. Don't forget to replace the GPIO with your own:
-
-`dtoverlay=dht11,gpiopin=4`
-
-Finally, reboot the device to activate the changes.
-
-More information can be found in [DHT11.md](/docs/dht11.md)
-
-## Run 21UP:
+## Run X⚡ING:
 
 To run the machine, first copy the example configuration file.
 
 `cp .env.example .env`
 
-Most importantly, a valid LNbits URL and invoice key need to be set.
+Most importantly, a valid LNbits Bitcoin Switch device key needs to be set.
 Variables pre-fixed with a `#` sign have defaults and do not need to be set.
 
 `nano .env`
@@ -69,27 +53,17 @@ Prerequisites:
 
 ### Persist 21UP
 
-`pm2 start /home/user/21UP/main.py --interpreter /home/user/21UP/env/bin/python --name 21UP --exp-backoff-restart-delay=100`
+`pm2 start /home/$USER/xzing/main.py --interpreter /home/$USER/xzing/env/bin/python --name xzing --exp-backoff-restart-delay=100`
 
 `pm2 startup`
 
-This will give you a short command. Execute it to make 21UP run on startup.
+This will give you a short command. Execute it to make X⚡ING run on startup.
 
 Useful commands:
 
 ```
-pm2 logs 21UP
+pm2 logs xzing
 pm2 list
 pm2 monit
-pm2 restart 21UP
+pm2 restart xzing
 ```
-
-### Further documentation
-
-[E-ink display user manual](/docs/3.7inch_e-Paper_Specification.pdf)
-
-[E-ink display circuit schema](/docs/3.7inch_e-Paper_Schematic.pdf)
-
-[Display Guide](/docs/DISPLAY.md)
-
-[Pin Inventory](/docs/pins.ods)
