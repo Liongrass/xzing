@@ -12,6 +12,12 @@ walk_signal = OutputDevice(pin_walk, active_high=production, initial_value=False
 stop_signal = OutputDevice(pin_stop, active_high=production, initial_value=False)
 
 
+def initialize():
+	stop_signal.on()
+	logging.debug("Initializing. STOP showing for 1s")
+	sleep(1)
+	cycle()
+
 def flash():
 	logging.info("STOP is flashing for {flash_length}s")
 	for i in range(flash_length):
@@ -21,14 +27,6 @@ def flash():
 		stop_signal.off()
 		logging.debug("STOP off")
 		sleep(flash_pause)
-
-
-def initialize():
-	stop_signal.on()
-	logging.debug("Initializing. STOP showing for 1s")
-	sleep(1)
-	cycle()
-
 
 def cycle():
 	stop_signal.off()
